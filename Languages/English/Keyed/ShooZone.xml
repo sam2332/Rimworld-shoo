@@ -41,6 +41,11 @@
   <ShooZoneAllowFenceOverride>Allow animals to ignore barriers when forcibly ejected</ShooZoneAllowFenceOverride>
   <ShooZoneEnableAggressionReactions>Enable animal aggression reactions to shooing</ShooZoneEnableAggressionReactions>
   
+  <ShooZoneExperienceSettings>Experience Gain Settings</ShooZoneExperienceSettings>
+  <ShooZoneEnableExperienceGain>Enable skill experience gain from shooing</ShooZoneEnableExperienceGain>
+  <ShooZoneAnimalSkillExperience>Animal skill experience per successful shoo</ShooZoneAnimalSkillExperience>
+  <ShooZoneSocialSkillExperience>Social skill experience per successful shoo</ShooZoneSocialSkillExperience>
+  
   <ShooZoneResetToDefaults>Reset to Defaults</ShooZoneResetToDefaults>
   
   <!-- Job and Work Messages -->

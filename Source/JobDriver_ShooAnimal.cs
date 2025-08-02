@@ -195,11 +195,18 @@ namespace ShooZone
         {
             if (Animal == null || pawn == null) return;
             
-            // Add some experience for the colonist
-            pawn.skills?.Learn(SkillDefOf.Animals, 25f);
-            
-            // Add social skill experience too
-            pawn.skills?.Learn(SkillDefOf.Social, 15f);
+            // Add experience based on mod settings
+            var settings = ShooZoneModSettings.Settings;
+            if (settings.enableExperienceGain)
+            {
+                // Add animal skill experience
+                if (settings.animalSkillExperience > 0)
+                    pawn.skills?.Learn(SkillDefOf.Animals, settings.animalSkillExperience);
+                
+                // Add social skill experience
+                if (settings.socialSkillExperience > 0)
+                    pawn.skills?.Learn(SkillDefOf.Social, settings.socialSkillExperience);
+            }
             
             // Show success message
             if (PawnUtility.ShouldSendNotificationAbout(pawn))

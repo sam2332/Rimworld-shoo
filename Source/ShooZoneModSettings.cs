@@ -11,6 +11,8 @@ namespace ShooZone
     /// </summary>
     public class ShooZoneModSettings : ModSettings
     {
+        // Static access to settings
+        public static ShooZoneModSettings Settings => LoadedModManager.GetMod<ShooZoneMod>().GetSettings<ShooZoneModSettings>();
         // Default settings for new zones
         public bool defaultAllowWild = true;
         public bool defaultAllowTamed = false;
@@ -21,6 +23,11 @@ namespace ShooZone
         public int defaultMaxShooAttempts = 4;
         public bool allowFenceOverride = true;
         public bool enableAggressionReactions = true;
+        
+        // Experience gain settings
+        public float animalSkillExperience = 25f;
+        public float socialSkillExperience = 15f;
+        public bool enableExperienceGain = true;
         
         // Default allowed animals (stored as defNames for serialization)
         private HashSet<string> defaultAllowedAnimalDefNames = new HashSet<string>();
@@ -40,6 +47,9 @@ namespace ShooZone
             Scribe_Values.Look(ref defaultMaxShooAttempts, "defaultMaxShooAttempts", 4);
             Scribe_Values.Look(ref allowFenceOverride, "allowFenceOverride", true);
             Scribe_Values.Look(ref enableAggressionReactions, "enableAggressionReactions", true);
+            Scribe_Values.Look(ref animalSkillExperience, "animalSkillExperience", 25f);
+            Scribe_Values.Look(ref socialSkillExperience, "socialSkillExperience", 15f);
+            Scribe_Values.Look(ref enableExperienceGain, "enableExperienceGain", true);
             
             Scribe_Collections.Look(ref defaultAllowedAnimalDefNames, "defaultAllowedAnimalDefNames");
             
@@ -59,6 +69,9 @@ namespace ShooZone
             defaultMaxShooAttempts = 4;
             allowFenceOverride = true;
             enableAggressionReactions = true;
+            animalSkillExperience = 25f;
+            socialSkillExperience = 15f;
+            enableExperienceGain = true;
             
             // Allow all animals by default
             defaultAllowedAnimalDefNames.Clear();
@@ -141,6 +154,23 @@ namespace ShooZone
             
             listingStandard.CheckboxLabeled("ShooZoneAllowFenceOverride".Translate(), ref settings.allowFenceOverride);
             listingStandard.CheckboxLabeled("ShooZoneEnableAggressionReactions".Translate(), ref settings.enableAggressionReactions);
+            
+            listingStandard.Gap();
+            
+            // Experience gain settings
+            listingStandard.Label("ShooZoneExperienceSettings".Translate());
+            listingStandard.CheckboxLabeled("ShooZoneEnableExperienceGain".Translate(), ref settings.enableExperienceGain);
+            
+            if (settings.enableExperienceGain)
+            {
+                // Animal skill experience slider
+                listingStandard.Label("ShooZoneAnimalSkillExperience".Translate() + ": " + settings.animalSkillExperience.ToString("F0"));
+                settings.animalSkillExperience = listingStandard.Slider(settings.animalSkillExperience, 0f, 100f);
+                
+                // Social skill experience slider
+                listingStandard.Label("ShooZoneSocialSkillExperience".Translate() + ": " + settings.socialSkillExperience.ToString("F0"));
+                settings.socialSkillExperience = listingStandard.Slider(settings.socialSkillExperience, 0f, 100f);
+            }
             
             listingStandard.Gap();
             listingStandard.Gap();
