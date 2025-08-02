@@ -208,21 +208,7 @@ namespace ShooZone
                     pawn.skills?.Learn(SkillDefOf.Social, settings.socialSkillExperience);
             }
             
-            // Show success message
-            if (PawnUtility.ShouldSendNotificationAbout(pawn))
-            {
-                string message;
-                try
-                {
-                    message = "ShooSuccessful".Translate(pawn.NameShortColored, Animal.NameShortColored);
-                }
-                catch
-                {
-                    message = $"{pawn.NameShortColored} successfully shooed {Animal.NameShortColored} away.";
-                }
-                
-                Messages.Message(message, pawn, MessageTypeDefOf.TaskCompletion, false);
-            }
+            // No notification - keep shooing passive and quiet
         }
         
         private void FinishShooingAnimal()

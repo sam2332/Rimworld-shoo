@@ -10,7 +10,34 @@
   <author>ProgrammerLily</author>
   
   <!-- Mod description -->
-  <description>Create customizable zones that allow colonists to shoo animals away with smart behavior and per-zone filtering. Features toggleable overlay visibility for clean gameplay. Animals are shooed in directional bursts, with forced ejection after repeated attempts. Configure which species and tame/wild animals to target per zone.</description>
+  <description>Create customizable zones that allow colonists to shoo animals away with smart directional behavior and per-zone filtering.
+
+HOW TO USE:
+1. Find "Shoo Zone" in the Zone menu (Architect → Zone)
+2. Draw zones where you want animals removed
+3. Toggle zone visibility: Bottom-right screen button "Show/Hide Shoo Zones"
+4. Configure each zone: Select zone → "Shoo Settings" button
+
+ZONE CONFIGURATION:
+• Animal Types: Choose wild, tamed, or bonded animals
+• Species Filter: Select specific animal types (removed in current version for simplicity)
+• Each zone can have different settings
+
+MOD SETTINGS (Options → Mod Settings → Shoo Zone):
+• Default zone behavior for new zones
+• Experience gain from shooing (Animals + Social skills)
+• Flee distance and attempt limits
+• Enable/disable aggressive animal reactions
+
+FEATURES:
+• Smart directional fleeing toward zone edges
+• Silent operation (no notification spam)
+• Configurable skill experience rewards
+• Forced ejection after multiple attempts
+• Compatible with fences and barriers
+• Clean toggleable overlay system
+
+Animals flee in 30-tile bursts toward the nearest zone exit. Colonists gain configurable experience in Animals and Social skills. Perfect for keeping livestock areas, gardens, and dining rooms animal-free!</description>
   
   <!-- Supported game versions -->
   <supportedVersions>
