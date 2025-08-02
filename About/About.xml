@@ -46,7 +46,7 @@ Perfect for keeping your fancy dining rooms, sterile hospitals, and pristine wor
   </supportedVersions>
   
   <!-- URL to your mod's page or repository (optional) -->
-  <url>https://github.com/ProgrammerLily/ModTemplate</url>
+  <url>https://github.com/sam2332/Rimworld-shoo</url>
   
   <!-- Load order dependencies (optional) -->
   <!-- Force this mod to load after the core game -->
@@ -70,6 +70,6 @@ Perfect for keeping your fancy dining rooms, sterile hospitals, and pristine wor
   </incompatibleWith> -->
   
   <!-- Mod version (optional but recommended) -->
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.0.1</modVersion>
   
 </ModMetaData>
