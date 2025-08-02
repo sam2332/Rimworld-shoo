@@ -13,7 +13,7 @@ namespace ShooZone
         private Zone_Shoo zone;
         private ShooZoneSettings workingSettings;
         
-        public override Vector2 InitialSize => new Vector2(400f, 250f);
+        public override Vector2 InitialSize => new Vector2(400f, 280f);
         
         public Dialog_ShooZoneSettings(Zone_Shoo zone)
         {
@@ -34,7 +34,7 @@ namespace ShooZone
             listing.Begin(inRect);
             
             // Title
-            listing.Label(TryTranslate("ShooZoneSettings", "Shoo Settings"));
+            listing.Label(TryTranslate("ShooSettings", "Shoo Settings"));
             listing.Gap();
             
             // Animal type filters
@@ -45,9 +45,10 @@ namespace ShooZone
             
             listing.Gap();
             listing.Gap();
+            listing.Gap(); // Extra spacing before button
             
             // Apply button
-            if (listing.ButtonText(TryTranslate("Accept", "Accept")))
+            if (listing.ButtonText("Accept".Translate()))
             {
                 zone.settings.CopyFrom(workingSettings);
                 Close();
