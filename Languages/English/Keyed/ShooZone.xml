@@ -10,6 +10,8 @@
   
   <!-- Zone Inspect -->
   <ShooZoneAllowedAnimals>Allowed animals: {0} species</ShooZoneAllowedAnimals>
+  <ShooZoneAllowedTypes>Allows: {0} animals</ShooZoneAllowedTypes>
+  <ShooZoneNoTypes>No animal types allowed</ShooZoneNoTypes>
   <ShooZoneAllowsWild>Allows wild animals</ShooZoneAllowsWild>
   <ShooZoneAllowsTamed>Allows tamed animals</ShooZoneAllowsTamed>
   <ShooZoneAllowsBonded>Allows bonded animals</ShooZoneAllowsBonded>
