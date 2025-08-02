@@ -143,12 +143,15 @@ namespace ShooZone
             listingStandard.CheckboxLabeled("ShooZoneEnableAggressionReactions".Translate(), ref settings.enableAggressionReactions);
             
             listingStandard.Gap();
+            listingStandard.Gap();
             
             // Reset button
             if (listingStandard.ButtonText("ShooZoneResetToDefaults".Translate()))
             {
                 settings.ResetToDefaults();
             }
+            
+            listingStandard.Gap();
             
             listingStandard.End();
             base.DoSettingsWindowContents(inRect);

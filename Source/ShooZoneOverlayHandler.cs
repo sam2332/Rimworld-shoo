@@ -56,6 +56,12 @@ namespace ShooZone
                     }
                 }
                 
+                // If turning overlay off, deselect any currently selected Shoo zones
+                if (!showShooZones && Find.Selector.SelectedZone is Zone_Shoo)
+                {
+                    Find.Selector.ClearSelection();
+                }
+                
                 // Force map mesh regeneration to update zone visibility
                 Find.CurrentMap.mapDrawer.RegenerateEverythingNow();
             }

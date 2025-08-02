@@ -15,7 +15,7 @@ namespace ShooZone
         // Zone settings for filtering animals
         public ShooZoneSettings settings;
 
-        public override bool IsMultiselectable => true;
+        public override bool IsMultiselectable => ShouldBeSelectable();
 
         protected override Color NextZoneColor => ShooZoneColorUtility.NextShooZoneColor();
 
@@ -86,6 +86,15 @@ namespace ShooZone
                 parts.Add("ShooZoneAllowsBonded".Translate());
 
             return string.Join("\n", parts);
+        }
+
+        /// <summary>
+        /// Check if this zone should be selectable (clickable) based on overlay settings
+        /// </summary>
+        public bool ShouldBeSelectable()
+        {
+            // Zone should only be selectable when overlay is visible
+            return ShooZoneOverlayHandler.ShouldShowShooZones;
         }
 
         /// <summary>

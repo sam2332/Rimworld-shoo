@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- Add our Shoo Zone designator to the existing Zone category -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses</xpath>
+    <value>
+      <li>ShooZone.Designator_ZoneAdd_Shoo</li>
+    </value>
+  </Operation>
+
+</Patch>
