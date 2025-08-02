@@ -42,4 +42,8 @@
   <ShooZoneEnableAggressionReactions>Enable animal aggression reactions to shooing</ShooZoneEnableAggressionReactions>
   
   <ShooZoneResetToDefaults>Reset to Defaults</ShooZoneResetToDefaults>
+  
+  <!-- Job and Work Messages -->
+  <ShooSuccessful>{0} successfully shooed {1} away.</ShooSuccessful>
+  
 </LanguageData>

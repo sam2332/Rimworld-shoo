@@ -128,7 +128,10 @@ namespace ShooZone
         public bool ShouldShooAnimal(Pawn animal)
         {
             if (animal == null || !animal.AnimalOrWildMan())
+            {
+                Log.Message($"[ShooZone] ShouldShooAnimal: {animal?.NameShortColored ?? "null"} - Not an animal");
                 return false;
+            }
 
             // Check tame/wild/bonded status
             if (animal.Faction != null && animal.Faction.IsPlayer)
@@ -137,12 +140,14 @@ namespace ShooZone
                 if (animal.relations?.GetFirstDirectRelationPawn(PawnRelationDefOf.Bond) != null)
                 {
                     // Bonded
+                    Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Bonded animal, allowBonded: {settings.allowBonded}");
                     if (!settings.allowBonded)
                         return false;
                 }
                 else
                 {
                     // Tamed but not bonded
+                    Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Tamed animal, allowTamed: {settings.allowTamed}");
                     if (!settings.allowTamed)
                         return false;
                 }
@@ -150,12 +155,15 @@ namespace ShooZone
             else
             {
                 // Wild animal
+                Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Wild animal, allowWild: {settings.allowWild}");
                 if (!settings.allowWild)
                     return false;
             }
 
             // Check if this animal kind is allowed
-            return settings.IsAnimalKindAllowed(animal.kindDef);
+            bool kindAllowed = settings.IsAnimalKindAllowed(animal.kindDef);
+            Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Kind {animal.kindDef?.defName} allowed: {kindAllowed}");
+            return kindAllowed;
         }
     }
 }

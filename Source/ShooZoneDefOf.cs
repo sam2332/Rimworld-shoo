@@ -1,15 +1,19 @@
 using RimWorld;
+using Verse;
 
 namespace ShooZone
 {
     /// <summary>
-    /// DefOf references for Shoo Zone mod (if needed for future expansion)
+    /// DefOf references for Shoo Zone mod
     /// </summary>
     [DefOf]
     public static class ShooZoneDefOf
     {
-        // For now, we don't need any specific DefOf references
-        // Zones work through designators in DesignationCategoryDef
+        // Job def for shooing animals
+        public static JobDef ShooAnimal;
+        
+        // Work type for animal shooing (use existing Handling work type)
+        public static WorkTypeDef Handling;
         
         static ShooZoneDefOf()
         {

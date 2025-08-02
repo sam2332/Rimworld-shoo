@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Job definition for shooing animals -->
+  <JobDef>
+    <defName>ShooAnimal</defName>
+    <driverClass>ShooZone.JobDriver_ShooAnimal</driverClass>
+    <reportString>shooing TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+    <playerInterruptible>true</playerInterruptible>
+    <suspendable>false</suspendable>
+    <collideWithPawns>true</collideWithPawns>
+  </JobDef>
+
+  <!-- Work giver definition for shooing animals -->
+  <WorkGiverDef>
+    <defName>ShooAnimals</defName>
+    <label>shoo animals</label>
+    <giverClass>ShooZone.WorkGiver_ShooAnimal</giverClass>
+    <workType>Handling</workType>
+    <priorityInType>75</priorityInType>
+    <verb>shoo</verb>
+    <gerund>shooing</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Moving</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+</Defs>
