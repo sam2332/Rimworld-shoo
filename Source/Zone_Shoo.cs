@@ -26,11 +26,24 @@ namespace ShooZone
             Hidden = true;
         }
 
-        public Zone_Shoo(ZoneManager zoneManager) : base("ShooZone".Translate(), zoneManager)
+        public Zone_Shoo(ZoneManager zoneManager) : base(GetDefaultLabel(), zoneManager)
         {
             settings = new ShooZoneSettings(this);
             // Start hidden by default
             Hidden = true;
+        }
+
+        private static string GetDefaultLabel()
+        {
+            // Use a fallback if translations aren't loaded yet
+            try
+            {
+                return "ShooZone".Translate();
+            }
+            catch
+            {
+                return "shoo zone";
+            }
         }
 
         public override void ExposeData()
@@ -55,8 +68,8 @@ namespace ShooZone
             // Add Shoo Settings button
             yield return new Command_Action
             {
-                defaultLabel = "ShooSettings".Translate(),
-                defaultDesc = "ShooSettingsDesc".Translate(),
+                defaultLabel = TryTranslate("ShooSettings", "Shoo Settings"),
+                defaultDesc = TryTranslate("ShooSettingsDesc", "Configure which animals should be shooed from this zone."),
                 icon = ContentFinder<Texture2D>.Get("UI/Commands/ShooSettings"),
                 action = () =>
                 {
@@ -76,16 +89,28 @@ namespace ShooZone
 
             // Add info about configured animals
             var allowedCount = settings.GetAllowedAnimalKinds().Count();
-            parts.Add("ShooZoneAllowedAnimals".Translate(allowedCount));
+            parts.Add(TryTranslate("ShooZoneAllowedAnimals", "Allowed animals: {0} species").Replace("{0}", allowedCount.ToString()));
 
             if (settings.allowWild)
-                parts.Add("ShooZoneAllowsWild".Translate());
+                parts.Add(TryTranslate("ShooZoneAllowsWild", "Allows wild animals"));
             if (settings.allowTamed)
-                parts.Add("ShooZoneAllowsTamed".Translate());
+                parts.Add(TryTranslate("ShooZoneAllowsTamed", "Allows tamed animals"));
             if (settings.allowBonded)
-                parts.Add("ShooZoneAllowsBonded".Translate());
+                parts.Add(TryTranslate("ShooZoneAllowsBonded", "Allows bonded animals"));
 
             return string.Join("\n", parts);
+        }
+
+        private static string TryTranslate(string key, string fallback)
+        {
+            try
+            {
+                return key.Translate();
+            }
+            catch
+            {
+                return fallback;
+            }
         }
 
         /// <summary>

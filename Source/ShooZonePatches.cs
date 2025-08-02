@@ -27,16 +27,32 @@ namespace ShooZone
     [HarmonyPatch(typeof(PlaySettings), "DoPlaySettingsGlobalControls")]
     public static class PlaySettings_DoPlaySettingsGlobalControls_Patch
     {
-        public static void Postfix(WidgetRow row)
+        public static void Postfix(WidgetRow row, bool worldView)
         {
-            if (row == null) return;
+            if (row == null || worldView) return; // Only show on map view, not world view
             
             // Add our Shoo zone toggle after the existing controls
             bool showShooZones = ShooZoneOverlayHandler.ShowShooZonesToggle;
             
-            if (row.ButtonIcon(TexButton.ShowZones, "ShooZoneToggleTooltip".Translate()))
+            string tooltip = TryTranslate("ShooZoneToggleTooltip", "Toggle visibility of shoo zones.\n\nShoo zones are normally invisible to avoid visual clutter. Use this to see where they are placed for editing or planning.");
+            row.ToggleableIcon(ref showShooZones, TexButton.ShowZones, tooltip, SoundDefOf.Mouseover_ButtonToggle);
+            
+            // Update the setting if it changed
+            if (showShooZones != ShooZoneOverlayHandler.ShowShooZonesToggle)
             {
                 ShooZoneOverlayHandler.ToggleShooZoneVisibility();
+            }
+        }
+
+        private static string TryTranslate(string key, string fallback)
+        {
+            try
+            {
+                return key.Translate();
+            }
+            catch
+            {
+                return fallback;
             }
         }
     }

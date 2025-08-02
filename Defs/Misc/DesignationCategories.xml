@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Add our Shoo Zone designator to the Zone category -->
+  <DesignationCategoryDef>
+    <defName>Zone</defName>
+    <specialDesignatorClasses>
+      <li>ShooZone.Designator_ZoneAdd_Shoo</li>
+    </specialDesignatorClasses>
+  </DesignationCategoryDef>
+
+</Defs>

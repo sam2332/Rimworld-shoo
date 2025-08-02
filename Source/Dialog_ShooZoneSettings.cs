@@ -34,23 +34,23 @@ namespace ShooZone
             listing.Begin(inRect);
             
             // Title
-            listing.Label("ShooZoneSettings".Translate());
+            listing.Label(TryTranslate("ShooZoneSettings", "Shoo Settings"));
             listing.Gap();
             
             // Animal type filters
-            listing.Label("ShooZoneAnimalTypes".Translate());
-            listing.CheckboxLabeled("ShooZoneAllowWild".Translate(), ref workingSettings.allowWild);
-            listing.CheckboxLabeled("ShooZoneAllowTamed".Translate(), ref workingSettings.allowTamed);
-            listing.CheckboxLabeled("ShooZoneAllowBonded".Translate(), ref workingSettings.allowBonded);
+            listing.Label(TryTranslate("ShooZoneAnimalTypes", "Animal Types"));
+            listing.CheckboxLabeled(TryTranslate("ShooZoneAllowWild", "Shoo wild animals"), ref workingSettings.allowWild);
+            listing.CheckboxLabeled(TryTranslate("ShooZoneAllowTamed", "Shoo tamed animals"), ref workingSettings.allowTamed);
+            listing.CheckboxLabeled(TryTranslate("ShooZoneAllowBonded", "Shoo bonded animals"), ref workingSettings.allowBonded);
             
             listing.Gap();
             
             // Simple buttons
-            if (listing.ButtonText("ShooZoneSelectAll".Translate()))
+            if (listing.ButtonText(TryTranslate("ShooZoneSelectAll", "Select All")))
             {
                 workingSettings.SetAllowAll(true);
             }
-            if (listing.ButtonText("ShooZoneSelectNone".Translate()))
+            if (listing.ButtonText(TryTranslate("ShooZoneSelectNone", "Select None")))
             {
                 workingSettings.SetAllowAll(false);
             }
@@ -58,13 +58,25 @@ namespace ShooZone
             listing.Gap();
             
             // Apply button
-            if (listing.ButtonText("Accept".Translate()))
+            if (listing.ButtonText(TryTranslate("Accept", "Accept")))
             {
                 zone.settings.CopyFrom(workingSettings);
                 Close();
             }
             
             listing.End();
+        }
+
+        private static string TryTranslate(string key, string fallback)
+        {
+            try
+            {
+                return key.Translate();
+            }
+            catch
+            {
+                return fallback;
+            }
         }
     }
 }
