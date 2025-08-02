@@ -87,16 +87,20 @@ namespace ShooZone
                 parts.Add(base.GetInspectString());
             }
 
-            // Add info about configured animals
-            var allowedCount = settings.GetAllowedAnimalKinds().Count();
-            parts.Add(TryTranslate("ShooZoneAllowedAnimals", "Allowed animals: {0} species").Replace("{0}", allowedCount.ToString()));
-
-            if (settings.allowWild)
-                parts.Add(TryTranslate("ShooZoneAllowsWild", "Allows wild animals"));
-            if (settings.allowTamed)
-                parts.Add(TryTranslate("ShooZoneAllowsTamed", "Allows tamed animals"));
-            if (settings.allowBonded)
-                parts.Add(TryTranslate("ShooZoneAllowsBonded", "Allows bonded animals"));
+            // Add info about configured animal types
+            var allowedTypes = new List<string>();
+            if (settings.allowWild) allowedTypes.Add("wild");
+            if (settings.allowTamed) allowedTypes.Add("tamed");
+            if (settings.allowBonded) allowedTypes.Add("bonded");
+            
+            if (allowedTypes.Any())
+            {
+                parts.Add(TryTranslate("ShooZoneAllowedTypes", "Allows: {0} animals").Replace("{0}", string.Join(", ", allowedTypes)));
+            }
+            else
+            {
+                parts.Add(TryTranslate("ShooZoneNoTypes", "No animal types allowed"));
+            }
 
             return string.Join("\n", parts);
         }
@@ -128,10 +132,7 @@ namespace ShooZone
         public bool ShouldShooAnimal(Pawn animal)
         {
             if (animal == null || !animal.AnimalOrWildMan())
-            {
-                Log.Message($"[ShooZone] ShouldShooAnimal: {animal?.NameShortColored ?? "null"} - Not an animal");
                 return false;
-            }
 
             // Check tame/wild/bonded status
             if (animal.Faction != null && animal.Faction.IsPlayer)
@@ -140,14 +141,12 @@ namespace ShooZone
                 if (animal.relations?.GetFirstDirectRelationPawn(PawnRelationDefOf.Bond) != null)
                 {
                     // Bonded
-                    Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Bonded animal, allowBonded: {settings.allowBonded}");
                     if (!settings.allowBonded)
                         return false;
                 }
                 else
                 {
                     // Tamed but not bonded
-                    Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Tamed animal, allowTamed: {settings.allowTamed}");
                     if (!settings.allowTamed)
                         return false;
                 }
@@ -155,15 +154,12 @@ namespace ShooZone
             else
             {
                 // Wild animal
-                Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Wild animal, allowWild: {settings.allowWild}");
                 if (!settings.allowWild)
                     return false;
             }
 
-            // Check if this animal kind is allowed
-            bool kindAllowed = settings.IsAnimalKindAllowed(animal.kindDef);
-            Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Kind {animal.kindDef?.defName} allowed: {kindAllowed}");
-            return kindAllowed;
+            // All checks passed - shoo this animal!
+            return true;
         }
     }
 }

@@ -16,15 +16,22 @@ namespace ShooZone
         private const float ShooRange = 4f; // How close the colonist needs to be
         private const float FleeDistance = 30f; // How far the animal should flee
         
-        protected Pawn Animal => (Pawn)job.GetTarget(AnimalIndex).Thing;
+        protected Pawn Animal => job?.targetA.IsValid == true ? job.targetA.Thing as Pawn : null;
         
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
+            if (job == null || Animal == null)
+                return false;
+                
             return pawn.Reserve(Animal, job, 1, -1, null, errorOnFailed);
         }
         
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            // Basic null checks
+            if (job == null || pawn == null || Animal == null)
+                yield break;
+            
             // Fail if animal is invalid
             this.FailOnDespawnedOrNull(AnimalIndex);
             
@@ -41,18 +48,22 @@ namespace ShooZone
                 initAction = () =>
                 {
                     // Make sure we're facing the animal
-                    pawn.rotationTracker.FaceTarget(Animal);
+                    if (Animal != null && pawn?.rotationTracker != null)
+                        pawn.rotationTracker.FaceTarget(Animal);
                 },
                 tickAction = () =>
                 {
                     // Continue facing the animal during shooing
-                    pawn.rotationTracker.FaceTarget(Animal);
-                    
-                    // Add some animation/gesture (using existing animation if available)
-                    if (pawn.jobs.curDriver.ticksLeftThisToil % 30 == 0)
+                    if (Animal != null && pawn?.rotationTracker != null)
                     {
-                        // Every 0.5 seconds, make a gesture
-                        MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Shoo!", Color.white, 2f);
+                        pawn.rotationTracker.FaceTarget(Animal);
+                        
+                        // Add some animation/gesture every 0.5 seconds
+                        if (pawn.jobs?.curDriver?.ticksLeftThisToil % 30 == 0)
+                        {
+                            if (pawn.DrawPos != null && pawn.Map != null)
+                                MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Shoo!", Color.white, 2f);
+                        }
                     }
                 },
                 handlingFacing = true,
@@ -60,11 +71,8 @@ namespace ShooZone
                 defaultDuration = ShooingDuration
             };
             
-            // Add sound effect if available
-            shooToil.PlaySustainerOrSound(() => SoundDefOf.Pawn_Melee_Punch_HitPawn);
-            
-            // Finish the shooing
-            shooToil.finishActions.Add(() =>
+            // Finish the shooing when complete
+            shooToil.AddFinishAction(() =>
             {
                 FinishShooingAnimal();
             });

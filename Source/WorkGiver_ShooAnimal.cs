@@ -20,14 +20,11 @@ namespace ShooZone
         {
             if (pawn?.Map == null) yield break;
             
-            Log.Message($"[ShooZone] PotentialWorkThingsGlobal called for {pawn.NameShortColored}");
-            
             // Find all animals that are in shoo zones and should be shooed
             foreach (Pawn animal in pawn.Map.mapPawns.AllPawnsSpawned)
             {
                 if (ShouldShooAnimal(pawn, animal))
                 {
-                    Log.Message($"[ShooZone] Found potential target: {animal.NameShortColored}");
                     yield return animal;
                 }
             }
@@ -40,19 +37,13 @@ namespace ShooZone
             
             var shooZones = pawn.Map.zoneManager.AllZones.OfType<Zone_Shoo>().ToList();
             if (!shooZones.Any())
-            {
-                Log.Message($"[ShooZone] ShouldSkip: No shoo zones found");
                 return true;
-            }
             
-            bool hasValidZones = shooZones.Any(zone => zone.cells.Any() && zone.settings.AllowsAnyAnimal());
+            bool hasValidZones = shooZones.Any(zone => zone.cells.Any() && 
+                (zone.settings.allowWild || zone.settings.allowTamed || zone.settings.allowBonded));
             if (!hasValidZones)
-            {
-                Log.Message($"[ShooZone] ShouldSkip: No valid shoo zones with animals allowed");
                 return true;
-            }
             
-            Log.Message($"[ShooZone] ShouldSkip: Found {shooZones.Count} shoo zones, should not skip");
             return false;
         }
         
@@ -60,12 +51,7 @@ namespace ShooZone
         {
             if (!(t is Pawn animal)) return false;
             
-            bool shouldShoo = ShouldShooAnimal(pawn, animal);
-            bool canShoo = CanShooAnimal(pawn, animal, forced);
-            
-            Log.Message($"[ShooZone] HasJobOnThing: {animal.NameShortColored} - ShouldShoo: {shouldShoo}, CanShoo: {canShoo}");
-            
-            return shouldShoo && canShoo;
+            return ShouldShooAnimal(pawn, animal) && CanShooAnimal(pawn, animal, forced);
         }
         
         public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
@@ -111,72 +97,45 @@ namespace ShooZone
         private bool ShouldShooAnimal(Pawn colonist, Pawn animal)
         {
             if (animal == null || !animal.Spawned || animal.Map != colonist.Map)
-            {
-                Log.Message($"[ShooZone] ShouldShooAnimal: {animal?.NameShortColored ?? "null"} - Failed basic checks");
                 return false;
-            }
                 
             // Don't shoo non-animals
             if (!animal.AnimalOrWildMan())
-            {
-                Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Not an animal");
                 return false;
-            }
                 
             // Don't shoo downed or dead animals
             if (animal.Downed || animal.Dead)
-            {
-                Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Downed or dead");
                 return false;
-            }
                 
             // Don't shoo if the animal is already fleeing
             if (animal.MentalStateDef == MentalStateDefOf.PanicFlee)
-            {
-                Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Already fleeing");
                 return false;
-            }
                 
             // Check if animal is in any shoo zone
             Zone_Shoo shooZone = animal.Position.GetZone(animal.Map) as Zone_Shoo;
             if (shooZone == null)
-            {
-                Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - Not in a shoo zone");
                 return false;
-            }
                 
             // Check if the zone settings allow shooing this animal
-            bool shouldShoo = shooZone.ShouldShooAnimal(animal);
-            Log.Message($"[ShooZone] ShouldShooAnimal: {animal.NameShortColored} - In shoo zone, zone allows: {shouldShoo}");
-            return shouldShoo;
+            return shooZone.ShouldShooAnimal(animal);
         }
         
         private bool CanShooAnimal(Pawn colonist, Pawn animal, bool forced)
         {
             // Check if colonist can reach and reserve the animal
             if (!colonist.CanReserveAndReach(animal, PathEndMode.Touch, Danger.Some, 1, -1, null, forced))
-            {
-                Log.Message($"[ShooZone] CanShooAnimal: {colonist.NameShortColored} cannot reach/reserve {animal.NameShortColored}");
                 return false;
-            }
             
             // Don't shoo animals that are already being handled by someone else
             if (animal.jobs?.curJob != null && 
                 (animal.jobs.curJob.def == JobDefOf.Follow || 
                  animal.jobs.curJob.def == JobDefOf.Wait_Combat))
-            {
-                Log.Message($"[ShooZone] CanShooAnimal: {animal.NameShortColored} is being handled by someone else");
                 return false;
-            }
             
             // Check if animal is in a mental state that would make shooing ineffective
             if (animal.InMentalState && animal.MentalStateDef.blockNormalThoughts)
-            {
-                Log.Message($"[ShooZone] CanShooAnimal: {animal.NameShortColored} is in blocking mental state");
                 return false;
-            }
             
-            Log.Message($"[ShooZone] CanShooAnimal: {colonist.NameShortColored} can shoo {animal.NameShortColored}");
             return true;
         }
     }
