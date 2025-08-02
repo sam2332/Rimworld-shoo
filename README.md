@@ -7,6 +7,8 @@
 
 A RimWorld mod that allows you to create customizable zones where colonists will automatically shoo away unwanted animals. Perfect for keeping livestock areas, gardens, and dining rooms animal-free!
 
+**🌍 Available in 7 languages** - Full translation support for global accessibility.
+
 Steam Workshop Url: https://steamcommunity.com/sharedfiles/filedetails/?id=3540602823
 
 ## 🌟 Features
@@ -27,6 +29,22 @@ Steam Workshop Url: https://steamcommunity.com/sharedfiles/filedetails/?id=35406
 - **Invisible Zones**: Shoo zones are hidden by default to avoid visual clutter
 - **Toggle Overlay**: Bottom-right screen button to show/hide all zones when needed
 - **Smart Visibility**: Zones automatically appear during placement and editing
+
+## 🌍 Language Support
+
+**Full translations available in 7 languages:**
+
+| Language | Status | Notes |
+|----------|--------|-------|
+| 🇺🇸 **English** | ✅ Complete | Original language |
+| 🇪🇸 **Spanish (Latin America)** | ✅ Complete | Natural regional phrasing |
+| 🇫🇷 **French** | ✅ Complete | Full localization |
+| 🇩🇪 **German** | ✅ Complete | Compound word terminology |
+| 🇯🇵 **Japanese** | ✅ Complete | Formal language style |
+| 🇷🇺 **Russian** | ✅ Complete | Cyrillic character support |
+| 🇨🇳 **Chinese Simplified** | ✅ Complete | Gaming terminology |
+
+All interface elements, settings, and messages are fully translated. The mod automatically uses your RimWorld language setting.
 
 ## 🚀 How to Use
 
@@ -88,8 +106,14 @@ Access via **Options → Mod Settings → Shoo Zone**:
 ├── Defs/
 │   └── JobDefs/
 │       └── Jobs_Shoo.xml     # Job and work definitions
-├── Languages/
-│   └── English/
+├── Languages/                 # Multi-language support (7 languages)
+│   ├── English/
+│   ├── Spanish(Latin America)/
+│   ├── French/
+│   ├── German/
+│   ├── Japanese/
+│   ├── Russian/
+│   └── ChineseSimplified/
 │       └── Keyed/
 │           └── ShooZone.xml  # Translation strings
 ├── Source/                   # C# source code
@@ -141,12 +165,16 @@ dotnet build Source/Project.csproj --configuration Release
 - ✅ **Overlay Toggle**: Clean visibility system for zone management
 - ✅ **Mod Settings**: Comprehensive configuration options
 - ✅ **Experience Gain**: Skill rewards for shooing actions
-- ✅ **Translation Support**: English language implementation
+- ✅ **Multi-Language Support**: Complete translations for 7 languages
+- ✅ **Taming Respect**: Won't shoo animals marked for taming
 
-### Recent Fixes
+### Recent Updates
+- 🌍 **Added**: Spanish, French, German, Japanese, Russian, Chinese translations
+- 🔧 **Improved**: Spanish translation for more natural phrasing  
 - 🐛 **Fixed**: Encoding errors with missing translation keys
 - 🐛 **Fixed**: Zone visibility bugs on save/load
 - 🐛 **Fixed**: Dialog spacing and button layout improvements
+- 🚫 **Fixed**: Animals marked for taming are now properly excluded
 
 ## 👤 Author
 

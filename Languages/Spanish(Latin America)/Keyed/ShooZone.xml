@@ -26,12 +26,12 @@
   <ShooZoneSelectNone>No Seleccionar Nada</ShooZoneSelectNone>
   
   <!-- Overlay Toggle -->
-  <ShowShooZones>Mostrar Zonas de Ahuyento</ShowShooZones>
-  <HideShooZones>Ocultar Zonas de Ahuyento</HideShooZones>
-  <ShooZoneToggleTooltip>Alternar visibilidad de las zonas de ahuyento.\n\nLas zonas de ahuyento normalmente son invisibles para evitar desorden visual. Usa esto para ver dónde están colocadas para editar o planificar.</ShooZoneToggleTooltip>
+  <ShowShooZones>Mostrar Zonas para Ahuyentar</ShowShooZones>
+  <HideShooZones>Ocultar Zonas para Ahuyentar</HideShooZones>
+  <ShooZoneToggleTooltip>Alternar visibilidad de las zonas para ahuyentar.\n\nLas zonas para ahuyentar normalmente son invisibles para evitar desorden visual. Usa esto para ver dónde están colocadas para editar o planificar.</ShooZoneToggleTooltip>
   
   <!-- Mod Settings -->
-  <ShooZoneModName>Zona de Ahuyento</ShooZoneModName>
+  <ShooZoneModName>Zona para Ahuyentar</ShooZoneModName>
   <ShooZoneDefaultSettings>Configuración de Zona Predeterminada</ShooZoneDefaultSettings>
   <ShooZoneDefaultAllowWild>Las nuevas zonas permiten animales salvajes por defecto</ShooZoneDefaultAllowWild>
   <ShooZoneDefaultAllowTamed>Las nuevas zonas permiten animales domesticados por defecto</ShooZoneDefaultAllowTamed>
@@ -39,14 +39,14 @@
   
   <ShooZoneBehaviorSettings>Configuración de Comportamiento</ShooZoneBehaviorSettings>
   <ShooZoneFleeDistance>Distancia de huida (casillas)</ShooZoneFleeDistance>
-  <ShooZoneMaxAttempts>Máx. intentos de ahuyento antes de expulsión forzada</ShooZoneMaxAttempts>
+  <ShooZoneMaxAttempts>Máx. intentos para ahuyentar antes de expulsión forzada</ShooZoneMaxAttempts>
   <ShooZoneAllowFenceOverride>Permitir que los animales ignoren barreras cuando son expulsados a la fuerza</ShooZoneAllowFenceOverride>
-  <ShooZoneEnableAggressionReactions>Activar reacciones de agresión animal al ahuyento</ShooZoneEnableAggressionReactions>
+  <ShooZoneEnableAggressionReactions>Activar reacciones de agresión animal al ahuyentar</ShooZoneEnableAggressionReactions>
   
   <ShooZoneExperienceSettings>Configuración de Ganancia de Experiencia</ShooZoneExperienceSettings>
-  <ShooZoneEnableExperienceGain>Activar ganancia de experiencia de habilidad del ahuyento</ShooZoneEnableExperienceGain>
-  <ShooZoneAnimalSkillExperience>Experiencia de habilidad animal por ahuyento exitoso</ShooZoneAnimalSkillExperience>
-  <ShooZoneSocialSkillExperience>Experiencia de habilidad social por ahuyento exitoso</ShooZoneSocialSkillExperience>
+  <ShooZoneEnableExperienceGain>Activar ganancia de experiencia de habilidad al ahuyentar</ShooZoneEnableExperienceGain>
+  <ShooZoneAnimalSkillExperience>Experiencia de habilidad animal por ahuyentamiento exitoso</ShooZoneAnimalSkillExperience>
+  <ShooZoneSocialSkillExperience>Experiencia de habilidad social por ahuyentamiento exitoso</ShooZoneSocialSkillExperience>
   
   <ShooZoneResetToDefaults>Restablecer a Predeterminados</ShooZoneResetToDefaults>
   

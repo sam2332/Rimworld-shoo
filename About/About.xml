@@ -38,7 +38,10 @@ QUALITY OF LIFE FEATURES:
 • Compatible with modded animals (even if they're weird)
 • Smart prioritization targets dangerous animals first
 
-Perfect for keeping your fancy dining rooms, sterile hospitals, and pristine workshops blissfully animal-free! Because sometimes you need a muffalo-free zone to maintain your sanity. 🍽️✨</description>
+Perfect for keeping your fancy dining rooms, sterile hospitals, and pristine workshops blissfully animal-free! Because sometimes you need a muffalo-free zone to maintain your sanity. 🍽️✨
+Language support: English, French, German, Russian, Japanese, Chinese Simplified, Spanish (Latin America)
+</description>
+  
   
   <!-- Supported game versions -->
   <supportedVersions>
@@ -70,6 +73,6 @@ Perfect for keeping your fancy dining rooms, sterile hospitals, and pristine wor
   </incompatibleWith> -->
   
   <!-- Mod version (optional but recommended) -->
-  <modVersion>1.0.1</modVersion>
+  <modVersion>1.0.2</modVersion>
   
 </ModMetaData>

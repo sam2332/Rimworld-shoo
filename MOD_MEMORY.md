@@ -6,7 +6,7 @@
 **Added:** Complete translation support for 6 major languages in addition to English.
 
 **Languages Added:**
-- **Spanish (Latin America)** - Complete translation with proper regional terminology
+- **Spanish (Latin America)** - Complete translation with proper regional terminology (updated for natural phrasing)
 - **French** - Full French localization with appropriate game terminology  
 - **German** - German translation with compound words for mod-specific terms
 - **Japanese** - Japanese translation with proper honorifics and formal language
