@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <!-- Unique identifier for your mod - change this to something unique -->
+  <packageId>ShooZone.ProgrammerLily.com</packageId>
+  
+  <!-- Display name of your mod -->
+  <name>[PL] Shoo Zone - Customizable Animal Ejection Zones</name>
+  
+  <!-- Author information -->
+  <author>ProgrammerLily</author>
+  
+  <!-- Mod description -->
+  <description>Create customizable zones that allow colonists to shoo animals away with smart behavior and per-zone filtering. Features toggleable overlay visibility for clean gameplay. Animals are shooed in directional bursts, with forced ejection after repeated attempts. Configure which species and tame/wild animals to target per zone.</description>
+  
+  <!-- Supported game versions -->
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  
+  <!-- URL to your mod's page or repository (optional) -->
+  <url>https://github.com/ProgrammerLily/ModTemplate</url>
+  
+  <!-- Load order dependencies (optional) -->
+  <!-- Force this mod to load after the core game -->
+  <forceLoadAfter>
+    <li>Ludeon.RimWorld</li>
+  </forceLoadAfter>
+  
+  <!-- Force this mod to load before other mods (if needed) -->
+  <!-- <forceLoadBefore>
+    <li>SomeOtherMod.PackageId</li>
+  </forceLoadBefore> -->
+  
+  <!-- Required mods (dependencies) - uncomment if needed -->
+  <!-- <dependencies>
+    <li>Ludeon.RimWorld</li>
+  </dependencies> -->
+  
+  <!-- Incompatible mods - uncomment if needed -->
+  <!-- <incompatibleWith>
+    <li>IncompatibleMod.PackageId</li>
+  </incompatibleWith> -->
+  
+  <!-- Mod version (optional but recommended) -->
+  <modVersion>1.0.0</modVersion>
+  
+</ModMetaData>

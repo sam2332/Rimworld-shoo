@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ThingDef for the Zone_Shoo itself -->
+  <ThingDef ParentName="ZoneBase">
+    <defName>Zone_Shoo</defName>
+    <label>shoo zone</label>
+    <description>A zone that will eject animals based on customizable filters. Animals will be encouraged to leave this area.</description>
+    <thingClass>ShooZone.Zone_Shoo</thingClass>
+    <passability>Standable</passability>
+    <selectable>true</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <drawOffscreen>false</drawOffscreen>
+    <altitudeLayer>Zone</altitudeLayer>
+    <tickerType>Normal</tickerType>
+    <inspectorTabs>
+      <li>ShooZone.ITab_Zone_Shoo</li>
+    </inspectorTabs>
+  </ThingDef>
+
+</Defs>

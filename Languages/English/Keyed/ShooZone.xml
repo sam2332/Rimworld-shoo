@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Zone Labels -->
+  <ShooZone>shoo zone</ShooZone>
+  <DesignatorShooZoneDesc>Create a zone where colonists will shoo away unwanted animals. Animals will be directed to flee in 30-tile bursts toward the zone edge. After repeated attempts, they will be forcibly ejected even over barriers. Configure which animals to target per zone.</DesignatorShooZoneDesc>
+  
+  <!-- Zone Settings -->
+  <ShooSettings>Shoo Settings</ShooSettings>
+  <ShooSettingsDesc>Configure which animals should be shooed from this zone.</ShooSettingsDesc>
+  
+  <!-- Zone Inspect -->
+  <ShooZoneAllowedAnimals>Allowed animals: {0} species</ShooZoneAllowedAnimals>
+  <ShooZoneAllowsWild>Allows wild animals</ShooZoneAllowsWild>
+  <ShooZoneAllowsTamed>Allows tamed animals</ShooZoneAllowsTamed>
+  <ShooZoneAllowsBonded>Allows bonded animals</ShooZoneAllowsBonded>
+  
+  <!-- Settings Dialog -->
+  <ShooZoneAnimalTypes>Animal Types</ShooZoneAnimalTypes>
+  <ShooZoneAllowWild>Shoo wild animals</ShooZoneAllowWild>
+  <ShooZoneAllowTamed>Shoo tamed animals</ShooZoneAllowTamed>
+  <ShooZoneAllowBonded>Shoo bonded animals</ShooZoneAllowBonded>
+  <ShooZoneAnimalSpecies>Animal Species</ShooZoneAnimalSpecies>
+  <ShooZoneSelectAll>Select All</ShooZoneSelectAll>
+  <ShooZoneSelectNone>Select None</ShooZoneSelectNone>
+  
+  <!-- Overlay Toggle -->
+  <ShowShooZones>Show Shoo Zones</ShowShooZones>
+  <HideShooZones>Hide Shoo Zones</HideShooZones>
+  <ShooZoneToggleTooltip>Toggle visibility of shoo zones.\n\nShoo zones are normally invisible to avoid visual clutter. Use this to see where they are placed for editing or planning.</ShooZoneToggleTooltip>
+  
+  <!-- Mod Settings -->
+  <ShooZoneModName>Shoo Zone</ShooZoneModName>
+  <ShooZoneDefaultSettings>Default Zone Settings</ShooZoneDefaultSettings>
+  <ShooZoneDefaultAllowWild>New zones allow wild animals by default</ShooZoneDefaultAllowWild>
+  <ShooZoneDefaultAllowTamed>New zones allow tamed animals by default</ShooZoneDefaultAllowTamed>
+  <ShooZoneDefaultAllowBonded>New zones allow bonded animals by default</ShooZoneDefaultAllowBonded>
+  
+  <ShooZoneBehaviorSettings>Behavior Settings</ShooZoneBehaviorSettings>
+  <ShooZoneFleeDistance>Flee distance (tiles)</ShooZoneFleeDistance>
+  <ShooZoneMaxAttempts>Max shoo attempts before forced ejection</ShooZoneMaxAttempts>
+  <ShooZoneAllowFenceOverride>Allow animals to ignore barriers when forcibly ejected</ShooZoneAllowFenceOverride>
+  <ShooZoneEnableAggressionReactions>Enable animal aggression reactions to shooing</ShooZoneEnableAggressionReactions>
+  
+  <ShooZoneResetToDefaults>Reset to Defaults</ShooZoneResetToDefaults>
+</LanguageData>

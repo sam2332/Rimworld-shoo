@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <DesignatorDef>
+    <defName>Zone_Shoo</defName>
+    <designatorClass>ShooZone.Designator_ZoneAdd_Shoo</designatorClass>
+    <category>Zone</category>
+    <label>shoo zone</label>
+    <description>Create a zone where animals will be encouraged to leave.</description>
+    <icon>UI/Designators/ZoneCreate_Shoo</icon>
+    <iconProportions>(1, 1)</iconProportions>
+    <order>700</order>
+  </DesignatorDef>
+
+</Defs>
