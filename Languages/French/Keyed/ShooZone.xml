@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Zone Labels -->
+  <ShooZone>zone de chasse</ShooZone>
+  <DesignatorShooZoneDesc>Créer une zone où les colons chasseront les animaux indésirables. Les animaux seront dirigés pour fuir par rafales de 30 cases vers le bord de la zone. Après plusieurs tentatives, ils seront expulsés de force même par-dessus les barrières. Configurez quels animaux cibler par zone.</DesignatorShooZoneDesc>
+  
+  <!-- Zone Settings -->
+  <ShooSettings>Paramètres de Chasse</ShooSettings>
+  <ShooSettingsDesc>Configurez quels animaux doivent être chassés de cette zone.</ShooSettingsDesc>
+  
+  <!-- Zone Inspect -->
+  <ShooZoneAllowedAnimals>Animaux autorisés : {0} espèces</ShooZoneAllowedAnimals>
+  <ShooZoneAllowedTypes>Autorise : animaux {0}</ShooZoneAllowedTypes>
+  <ShooZoneNoTypes>Aucun type d'animal autorisé</ShooZoneNoTypes>
+  <ShooZoneAllowsWild>Autorise les animaux sauvages</ShooZoneAllowsWild>
+  <ShooZoneAllowsTamed>Autorise les animaux apprivoisés</ShooZoneAllowsTamed>
+  <ShooZoneAllowsBonded>Autorise les animaux liés</ShooZoneAllowsBonded>
+  
+  <!-- Settings Dialog -->
+  <ShooZoneAnimalTypes>Types d'Animaux</ShooZoneAnimalTypes>
+  <ShooZoneAllowWild>Chasser les animaux sauvages</ShooZoneAllowWild>
+  <ShooZoneAllowTamed>Chasser les animaux apprivoisés</ShooZoneAllowTamed>
+  <ShooZoneAllowBonded>Chasser les animaux liés</ShooZoneAllowBonded>
+  <ShooZoneAnimalSpecies>Espèces d'Animaux</ShooZoneAnimalSpecies>
+  <ShooZoneSelectAll>Tout Sélectionner</ShooZoneSelectAll>
+  <ShooZoneSelectNone>Ne Rien Sélectionner</ShooZoneSelectNone>
+  
+  <!-- Overlay Toggle -->
+  <ShowShooZones>Afficher les Zones de Chasse</ShowShooZones>
+  <HideShooZones>Masquer les Zones de Chasse</HideShooZones>
+  <ShooZoneToggleTooltip>Basculer la visibilité des zones de chasse.\n\nLes zones de chasse sont normalement invisibles pour éviter l'encombrement visuel. Utilisez ceci pour voir où elles sont placées pour l'édition ou la planification.</ShooZoneToggleTooltip>
+  
+  <!-- Mod Settings -->
+  <ShooZoneModName>Zone de Chasse</ShooZoneModName>
+  <ShooZoneDefaultSettings>Paramètres de Zone par Défaut</ShooZoneDefaultSettings>
+  <ShooZoneDefaultAllowWild>Les nouvelles zones autorisent les animaux sauvages par défaut</ShooZoneDefaultAllowWild>
+  <ShooZoneDefaultAllowTamed>Les nouvelles zones autorisent les animaux apprivoisés par défaut</ShooZoneDefaultAllowTamed>
+  <ShooZoneDefaultAllowBonded>Les nouvelles zones autorisent les animaux liés par défaut</ShooZoneDefaultAllowBonded>
+  
+  <ShooZoneBehaviorSettings>Paramètres de Comportement</ShooZoneBehaviorSettings>
+  <ShooZoneFleeDistance>Distance de fuite (cases)</ShooZoneFleeDistance>
+  <ShooZoneMaxAttempts>Max. tentatives de chasse avant expulsion forcée</ShooZoneMaxAttempts>
+  <ShooZoneAllowFenceOverride>Permettre aux animaux d'ignorer les barrières lors d'expulsion forcée</ShooZoneAllowFenceOverride>
+  <ShooZoneEnableAggressionReactions>Activer les réactions d'agression animale à la chasse</ShooZoneEnableAggressionReactions>
+  
+  <ShooZoneExperienceSettings>Paramètres de Gain d'Expérience</ShooZoneExperienceSettings>
+  <ShooZoneEnableExperienceGain>Activer le gain d'expérience de compétence de la chasse</ShooZoneEnableExperienceGain>
+  <ShooZoneAnimalSkillExperience>Expérience de compétence animale par chasse réussie</ShooZoneAnimalSkillExperience>
+  <ShooZoneSocialSkillExperience>Expérience de compétence sociale par chasse réussie</ShooZoneSocialSkillExperience>
+  
+  <ShooZoneResetToDefaults>Rétablir les Paramètres par Défaut</ShooZoneResetToDefaults>
+  
+  <!-- Job and Work Messages -->
+  <ShooSuccessful>{0} a chassé {1} avec succès.</ShooSuccessful>
+  
+</LanguageData>

@@ -1,6 +1,35 @@
 # Shoo Zone Mod - Implementation Update
 
-## Latest Changes: Taming Designation Respect (2025-08-02)
+## Latest Changes: Multiple Language Translations (2025-08-02)
+
+### Addition: Comprehensive Language Support
+**Added:** Complete translation support for 6 major languages in addition to English.
+
+**Languages Added:**
+- **Spanish (Latin America)** - Complete translation with proper regional terminology
+- **French** - Full French localization with appropriate game terminology  
+- **German** - German translation with compound words for mod-specific terms
+- **Japanese** - Japanese translation with proper honorifics and formal language
+- **Russian** - Russian translation with proper Cyrillic characters
+- **Chinese Simplified** - Simplified Chinese with appropriate gaming terminology
+
+**Translation Coverage:**
+- All zone labels and descriptions
+- Complete settings dialog interface  
+- Zone inspection strings and status messages
+- Overlay toggle functionality
+- All mod settings and configuration options
+- Work and job success messages
+
+### Files Added
+- **`Languages/Spanish(Latin America)/Keyed/ShooZone.xml`** - Spanish translation
+- **`Languages/French/Keyed/ShooZone.xml`** - French translation  
+- **`Languages/German/Keyed/ShooZone.xml`** - German translation
+- **`Languages/Japanese/Keyed/ShooZone.xml`** - Japanese translation
+- **`Languages/Russian/Keyed/ShooZone.xml`** - Russian translation
+- **`Languages/ChineseSimplified/Keyed/ShooZone.xml`** - Chinese Simplified translation
+
+## Previous Changes: Taming Designation Respect (2025-08-02)
 
 ### Issue Fixed: Shooing Animals Marked for Taming
 **Problem:** Colonists would shoo animals that were already designated for taming, which was counterproductive since players wanted those animals tamed.

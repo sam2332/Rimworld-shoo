@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Zone Labels -->
+  <ShooZone>Verscheuchungszone</ShooZone>
+  <DesignatorShooZoneDesc>Erstelle eine Zone, in der Kolonisten unerwünschte Tiere verscheuchen. Tiere werden in 30-Kachel-Sprüngen zum Zonenrand geleitet. Nach wiederholten Versuchen werden sie zwangsweise ausgewiesen, auch über Barrieren hinweg. Konfiguriere, welche Tiere pro Zone anzuvisieren sind.</DesignatorShooZoneDesc>
+  
+  <!-- Zone Settings -->
+  <ShooSettings>Verscheuchungseinstellungen</ShooSettings>
+  <ShooSettingsDesc>Konfiguriere, welche Tiere aus dieser Zone verscheucht werden sollen.</ShooSettingsDesc>
+  
+  <!-- Zone Inspect -->
+  <ShooZoneAllowedAnimals>Erlaubte Tiere: {0} Arten</ShooZoneAllowedAnimals>
+  <ShooZoneAllowedTypes>Erlaubt: {0} Tiere</ShooZoneAllowedTypes>
+  <ShooZoneNoTypes>Keine Tierarten erlaubt</ShooZoneNoTypes>
+  <ShooZoneAllowsWild>Erlaubt wilde Tiere</ShooZoneAllowsWild>
+  <ShooZoneAllowsTamed>Erlaubt gezähmte Tiere</ShooZoneAllowsTamed>
+  <ShooZoneAllowsBonded>Erlaubt gebundene Tiere</ShooZoneAllowsBonded>
+  
+  <!-- Settings Dialog -->
+  <ShooZoneAnimalTypes>Tierarten</ShooZoneAnimalTypes>
+  <ShooZoneAllowWild>Wilde Tiere verscheuchen</ShooZoneAllowWild>
+  <ShooZoneAllowTamed>Gezähmte Tiere verscheuchen</ShooZoneAllowTamed>
+  <ShooZoneAllowBonded>Gebundene Tiere verscheuchen</ShooZoneAllowBonded>
+  <ShooZoneAnimalSpecies>Tierspezies</ShooZoneAnimalSpecies>
+  <ShooZoneSelectAll>Alle Auswählen</ShooZoneSelectAll>
+  <ShooZoneSelectNone>Nichts Auswählen</ShooZoneSelectNone>
+  
+  <!-- Overlay Toggle -->
+  <ShowShooZones>Verscheuchungszonen Anzeigen</ShowShooZones>
+  <HideShooZones>Verscheuchungszonen Verbergen</HideShooZones>
+  <ShooZoneToggleTooltip>Sichtbarkeit der Verscheuchungszonen umschalten.\n\nVerscheuchungszonen sind normalerweise unsichtbar, um visuellen Wirrwarr zu vermeiden. Verwende dies, um zu sehen, wo sie zum Bearbeiten oder Planen platziert sind.</ShooZoneToggleTooltip>
+  
+  <!-- Mod Settings -->
+  <ShooZoneModName>Verscheuchungszone</ShooZoneModName>
+  <ShooZoneDefaultSettings>Standard-Zoneneinstellungen</ShooZoneDefaultSettings>
+  <ShooZoneDefaultAllowWild>Neue Zonen erlauben standardmäßig wilde Tiere</ShooZoneDefaultAllowWild>
+  <ShooZoneDefaultAllowTamed>Neue Zonen erlauben standardmäßig gezähmte Tiere</ShooZoneDefaultAllowTamed>
+  <ShooZoneDefaultAllowBonded>Neue Zonen erlauben standardmäßig gebundene Tiere</ShooZoneDefaultAllowBonded>
+  
+  <ShooZoneBehaviorSettings>Verhaltenseinstellungen</ShooZoneBehaviorSettings>
+  <ShooZoneFleeDistance>Fluchtdistanz (Kacheln)</ShooZoneFleeDistance>
+  <ShooZoneMaxAttempts>Max. Verscheuchungsversuche vor Zwangsausweisung</ShooZoneMaxAttempts>
+  <ShooZoneAllowFenceOverride>Tieren erlauben, Barrieren bei Zwangsausweisung zu ignorieren</ShooZoneAllowFenceOverride>
+  <ShooZoneEnableAggressionReactions>Tieraggressionsreaktionen auf Verscheuchung aktivieren</ShooZoneEnableAggressionReactions>
+  
+  <ShooZoneExperienceSettings>Erfahrungsgewinn-Einstellungen</ShooZoneExperienceSettings>
+  <ShooZoneEnableExperienceGain>Fertigkeitserfahrungsgewinn durch Verscheuchen aktivieren</ShooZoneEnableExperienceGain>
+  <ShooZoneAnimalSkillExperience>Tierfertigkeit-Erfahrung pro erfolgreichem Verscheuchen</ShooZoneAnimalSkillExperience>
+  <ShooZoneSocialSkillExperience>Sozialfertigkeit-Erfahrung pro erfolgreichem Verscheuchen</ShooZoneSocialSkillExperience>
+  
+  <ShooZoneResetToDefaults>Auf Standard Zurücksetzen</ShooZoneResetToDefaults>
+  
+  <!-- Job and Work Messages -->
+  <ShooSuccessful>{0} hat {1} erfolgreich verscheucht.</ShooSuccessful>
+  
+</LanguageData>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Zone Labels -->
+  <ShooZone>зона отпугивания</ShooZone>
+  <DesignatorShooZoneDesc>Создать зону, где колонисты будут отпугивать нежелательных животных. Животные будут направлены к бегству 30-клеточными рывками к краю зоны. После повторных попыток они будут принудительно изгнаны даже через барьеры. Настройте, каких животных нацеливать по зонам.</DesignatorShooZoneDesc>
+  
+  <!-- Zone Settings -->
+  <ShooSettings>Настройки Отпугивания</ShooSettings>
+  <ShooSettingsDesc>Настройте, каких животных следует отпугивать из этой зоны.</ShooSettingsDesc>
+  
+  <!-- Zone Inspect -->
+  <ShooZoneAllowedAnimals>Разрешённые животные: {0} видов</ShooZoneAllowedAnimals>
+  <ShooZoneAllowedTypes>Разрешает: {0} животных</ShooZoneAllowedTypes>
+  <ShooZoneNoTypes>Типы животных не разрешены</ShooZoneNoTypes>
+  <ShooZoneAllowsWild>Разрешает диких животных</ShooZoneAllowsWild>
+  <ShooZoneAllowsTamed>Разрешает прирученных животных</ShooZoneAllowsTamed>
+  <ShooZoneAllowsBonded>Разрешает привязанных животных</ShooZoneAllowsBonded>
+  
+  <!-- Settings Dialog -->
+  <ShooZoneAnimalTypes>Типы Животных</ShooZoneAnimalTypes>
+  <ShooZoneAllowWild>Отпугивать диких животных</ShooZoneAllowWild>
+  <ShooZoneAllowTamed>Отпугивать прирученных животных</ShooZoneAllowTamed>
+  <ShooZoneAllowBonded>Отпугивать привязанных животных</ShooZoneAllowBonded>
+  <ShooZoneAnimalSpecies>Виды Животных</ShooZoneAnimalSpecies>
+  <ShooZoneSelectAll>Выбрать Всё</ShooZoneSelectAll>
+  <ShooZoneSelectNone>Ничего Не Выбирать</ShooZoneSelectNone>
+  
+  <!-- Overlay Toggle -->
+  <ShowShooZones>Показать Зоны Отпугивания</ShowShooZones>
+  <HideShooZones>Скрыть Зоны Отпугивания</HideShooZones>
+  <ShooZoneToggleTooltip>Переключить видимость зон отпугивания.\n\nЗоны отпугивания обычно невидимы, чтобы избежать визуального беспорядка. Используйте это, чтобы увидеть, где они размещены для редактирования или планирования.</ShooZoneToggleTooltip>
+  
+  <!-- Mod Settings -->
+  <ShooZoneModName>Зона Отпугивания</ShooZoneModName>
+  <ShooZoneDefaultSettings>Настройки Зоны по Умолчанию</ShooZoneDefaultSettings>
+  <ShooZoneDefaultAllowWild>Новые зоны разрешают диких животных по умолчанию</ShooZoneDefaultAllowWild>
+  <ShooZoneDefaultAllowTamed>Новые зоны разрешают прирученных животных по умолчанию</ShooZoneDefaultAllowTamed>
+  <ShooZoneDefaultAllowBonded>Новые зоны разрешают привязанных животных по умолчанию</ShooZoneDefaultAllowBonded>
+  
+  <ShooZoneBehaviorSettings>Настройки Поведения</ShooZoneBehaviorSettings>
+  <ShooZoneFleeDistance>Дистанция бегства (клетки)</ShooZoneFleeDistance>
+  <ShooZoneMaxAttempts>Макс. попыток отпугивания перед принудительным изгнанием</ShooZoneMaxAttempts>
+  <ShooZoneAllowFenceOverride>Разрешить животным игнорировать барьеры при принудительном изгнании</ShooZoneAllowFenceOverride>
+  <ShooZoneEnableAggressionReactions>Включить реакции агрессии животных на отпугивание</ShooZoneEnableAggressionReactions>
+  
+  <ShooZoneExperienceSettings>Настройки Получения Опыта</ShooZoneExperienceSettings>
+  <ShooZoneEnableExperienceGain>Включить получение опыта навыков от отпугивания</ShooZoneEnableExperienceGain>
+  <ShooZoneAnimalSkillExperience>Опыт навыка животных за успешное отпугивание</ShooZoneAnimalSkillExperience>
+  <ShooZoneSocialSkillExperience>Опыт социального навыка за успешное отпугивание</ShooZoneSocialSkillExperience>
+  
+  <ShooZoneResetToDefaults>Сбросить к Умолчаниям</ShooZoneResetToDefaults>
+  
+  <!-- Job and Work Messages -->
+  <ShooSuccessful>{0} успешно отпугнул {1}.</ShooSuccessful>
+  
+</LanguageData>

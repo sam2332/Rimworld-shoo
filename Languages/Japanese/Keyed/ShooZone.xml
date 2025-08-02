@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Zone Labels -->
+  <ShooZone>追い払いゾーン</ShooZone>
+  <DesignatorShooZoneDesc>入植者が不要な動物を追い払うゾーンを作成します。動物はゾーンの端に向かって30マス単位で逃げるよう誘導されます。繰り返し試行した後、障壁を越えても強制的に排出されます。ゾーンごとにターゲットとする動物を設定してください。</DesignatorShooZoneDesc>
+  
+  <!-- Zone Settings -->
+  <ShooSettings>追い払い設定</ShooSettings>
+  <ShooSettingsDesc>このゾーンから追い払う動物を設定します。</ShooSettingsDesc>
+  
+  <!-- Zone Inspect -->
+  <ShooZoneAllowedAnimals>許可された動物：{0}種</ShooZoneAllowedAnimals>
+  <ShooZoneAllowedTypes>許可：{0}動物</ShooZoneAllowedTypes>
+  <ShooZoneNoTypes>動物の種類が許可されていません</ShooZoneNoTypes>
+  <ShooZoneAllowsWild>野生動物を許可</ShooZoneAllowsWild>
+  <ShooZoneAllowsTamed>飼いならされた動物を許可</ShooZoneAllowsTamed>
+  <ShooZoneAllowsBonded>絆を結んだ動物を許可</ShooZoneAllowsBonded>
+  
+  <!-- Settings Dialog -->
+  <ShooZoneAnimalTypes>動物の種類</ShooZoneAnimalTypes>
+  <ShooZoneAllowWild>野生動物を追い払う</ShooZoneAllowWild>
+  <ShooZoneAllowTamed>飼いならされた動物を追い払う</ShooZoneAllowTamed>
+  <ShooZoneAllowBonded>絆を結んだ動物を追い払う</ShooZoneAllowBonded>
+  <ShooZoneAnimalSpecies>動物の種</ShooZoneAnimalSpecies>
+  <ShooZoneSelectAll>すべて選択</ShooZoneSelectAll>
+  <ShooZoneSelectNone>何も選択しない</ShooZoneSelectNone>
+  
+  <!-- Overlay Toggle -->
+  <ShowShooZones>追い払いゾーンを表示</ShowShooZones>
+  <HideShooZones>追い払いゾーンを非表示</HideShooZones>
+  <ShooZoneToggleTooltip>追い払いゾーンの可視性を切り替えます。\n\n追い払いゾーンは通常、視覚的な混乱を避けるために不可視です。編集や計画のためにそれらがどこに配置されているかを確認するためにこれを使用してください。</ShooZoneToggleTooltip>
+  
+  <!-- Mod Settings -->
+  <ShooZoneModName>追い払いゾーン</ShooZoneModName>
+  <ShooZoneDefaultSettings>デフォルトゾーン設定</ShooZoneDefaultSettings>
+  <ShooZoneDefaultAllowWild>新しいゾーンはデフォルトで野生動物を許可</ShooZoneDefaultAllowWild>
+  <ShooZoneDefaultAllowTamed>新しいゾーンはデフォルトで飼いならされた動物を許可</ShooZoneDefaultAllowTamed>
+  <ShooZoneDefaultAllowBonded>新しいゾーンはデフォルトで絆を結んだ動物を許可</ShooZoneDefaultAllowBonded>
+  
+  <ShooZoneBehaviorSettings>行動設定</ShooZoneBehaviorSettings>
+  <ShooZoneFleeDistance>逃走距離（マス）</ShooZoneFleeDistance>
+  <ShooZoneMaxAttempts>強制排出前の最大追い払い試行回数</ShooZoneMaxAttempts>
+  <ShooZoneAllowFenceOverride>強制排出時に動物が障壁を無視することを許可</ShooZoneAllowFenceOverride>
+  <ShooZoneEnableAggressionReactions>追い払いに対する動物の攻撃反応を有効化</ShooZoneEnableAggressionReactions>
+  
+  <ShooZoneExperienceSettings>経験値獲得設定</ShooZoneExperienceSettings>
+  <ShooZoneEnableExperienceGain>追い払いからのスキル経験値獲得を有効化</ShooZoneEnableExperienceGain>
+  <ShooZoneAnimalSkillExperience>追い払い成功1回あたりの動物スキル経験値</ShooZoneAnimalSkillExperience>
+  <ShooZoneSocialSkillExperience>追い払い成功1回あたりの社交スキル経験値</ShooZoneSocialSkillExperience>
+  
+  <ShooZoneResetToDefaults>デフォルトにリセット</ShooZoneResetToDefaults>
+  
+  <!-- Job and Work Messages -->
+  <ShooSuccessful>{0}は{1}の追い払いに成功しました。</ShooSuccessful>
+  
+</LanguageData>

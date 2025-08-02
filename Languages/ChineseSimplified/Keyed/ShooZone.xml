@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Zone Labels -->
+  <ShooZone>驱赶区域</ShooZone>
+  <DesignatorShooZoneDesc>创建一个区域，殖民者将在此驱赶不需要的动物。动物将被引导以30格为单位朝区域边缘逃跑。经过多次尝试后，即使有障碍物也会被强制驱逐。配置每个区域要针对的动物。</DesignatorShooZoneDesc>
+  
+  <!-- Zone Settings -->
+  <ShooSettings>驱赶设置</ShooSettings>
+  <ShooSettingsDesc>配置应该从该区域驱赶哪些动物。</ShooSettingsDesc>
+  
+  <!-- Zone Inspect -->
+  <ShooZoneAllowedAnimals>允许的动物：{0}种</ShooZoneAllowedAnimals>
+  <ShooZoneAllowedTypes>允许：{0}动物</ShooZoneAllowedTypes>
+  <ShooZoneNoTypes>不允许任何动物类型</ShooZoneNoTypes>
+  <ShooZoneAllowsWild>允许野生动物</ShooZoneAllowsWild>
+  <ShooZoneAllowsTamed>允许驯服动物</ShooZoneAllowsTamed>
+  <ShooZoneAllowsBonded>允许绑定动物</ShooZoneAllowsBonded>
+  
+  <!-- Settings Dialog -->
+  <ShooZoneAnimalTypes>动物类型</ShooZoneAnimalTypes>
+  <ShooZoneAllowWild>驱赶野生动物</ShooZoneAllowWild>
+  <ShooZoneAllowTamed>驱赶驯服动物</ShooZoneAllowTamed>
+  <ShooZoneAllowBonded>驱赶绑定动物</ShooZoneAllowBonded>
+  <ShooZoneAnimalSpecies>动物种类</ShooZoneAnimalSpecies>
+  <ShooZoneSelectAll>全选</ShooZoneSelectAll>
+  <ShooZoneSelectNone>全不选</ShooZoneSelectNone>
+  
+  <!-- Overlay Toggle -->
+  <ShowShooZones>显示驱赶区域</ShowShooZones>
+  <HideShooZones>隐藏驱赶区域</HideShooZones>
+  <ShooZoneToggleTooltip>切换驱赶区域的可见性。\n\n驱赶区域通常是不可见的，以避免视觉混乱。使用此功能查看它们的位置以进行编辑或规划。</ShooZoneToggleTooltip>
+  
+  <!-- Mod Settings -->
+  <ShooZoneModName>驱赶区域</ShooZoneModName>
+  <ShooZoneDefaultSettings>默认区域设置</ShooZoneDefaultSettings>
+  <ShooZoneDefaultAllowWild>新区域默认允许野生动物</ShooZoneDefaultAllowWild>
+  <ShooZoneDefaultAllowTamed>新区域默认允许驯服动物</ShooZoneDefaultAllowTamed>
+  <ShooZoneDefaultAllowBonded>新区域默认允许绑定动物</ShooZoneDefaultAllowBonded>
+  
+  <ShooZoneBehaviorSettings>行为设置</ShooZoneBehaviorSettings>
+  <ShooZoneFleeDistance>逃跑距离（格数）</ShooZoneFleeDistance>
+  <ShooZoneMaxAttempts>强制驱逐前的最大驱赶尝试次数</ShooZoneMaxAttempts>
+  <ShooZoneAllowFenceOverride>允许动物在强制驱逐时忽略障碍物</ShooZoneAllowFenceOverride>
+  <ShooZoneEnableAggressionReactions>启用动物对驱赶的攻击反应</ShooZoneEnableAggressionReactions>
+  
+  <ShooZoneExperienceSettings>经验获得设置</ShooZoneExperienceSettings>
+  <ShooZoneEnableExperienceGain>启用驱赶获得技能经验</ShooZoneEnableExperienceGain>
+  <ShooZoneAnimalSkillExperience>每次成功驱赶获得的动物技能经验</ShooZoneAnimalSkillExperience>
+  <ShooZoneSocialSkillExperience>每次成功驱赶获得的社交技能经验</ShooZoneSocialSkillExperience>
+  
+  <ShooZoneResetToDefaults>重置为默认值</ShooZoneResetToDefaults>
+  
+  <!-- Job and Work Messages -->
+  <ShooSuccessful>{0}成功驱赶了{1}。</ShooSuccessful>
+  
+</LanguageData>
