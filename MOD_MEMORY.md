@@ -1,6 +1,24 @@
 # Shoo Zone Mod - Implementation Update
 
-## Latest Changes: Animal Shooing Behavior Implementation
+## Latest Changes: Zone Visibility Bug Fix (2025-08-02)
+
+### Issue Fixed: Yellow Zones on Save Load
+**Problem:** When loading a save game, Shoo zones would appear yellow even when the overlay toggle was off.
+
+**Root Cause:** The Zone base class saves the `Hidden` property to save files. When a game is loaded:
+1. Static `ShooZoneOverlayHandler.showShooZones` field resets to `false` (default)
+2. Individual zone `Hidden` properties are loaded from save file (could be `false` if overlay was on when saved)
+3. This mismatch caused zones to be visible when they should be hidden
+
+**Solution:** Added `ZoneManager_ExposeData_Patch` that runs after zones are loaded from a save file:
+- Checks if in PostLoadInit mode (after loading save data)
+- Sets all Shoo zone `Hidden` properties to match the overlay handler state
+- Ensures consistency between global overlay setting and individual zone visibility
+
+### Files Modified
+- **`ShooZonePatches.cs`** - Added new Harmony patch for ZoneManager.ExposeData
+
+## Previous Changes: Animal Shooing Behavior Implementation
 
 ### New Files Added (2025-08-02)
 
@@ -47,6 +65,7 @@
 The mod now has complete end-to-end functionality:
 - Zone placement and configuration ✅  
 - Global visibility toggle ✅
+- Zone visibility persistence fix ✅
 - Colonist job assignment ✅
 - Animal shooing behavior ✅
 - Skill progression and feedback ✅

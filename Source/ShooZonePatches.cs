@@ -96,4 +96,31 @@ namespace ShooZone
             });
         }
     }
+
+    /// <summary>
+    /// Patch to fix zone visibility after loading a save game.
+    /// The ShooZoneOverlayHandler.showShooZones static field gets reset to false when loading,
+    /// but zones might be saved with Hidden = false. This ensures consistency.
+    /// </summary>
+    [HarmonyPatch(typeof(ZoneManager), "ExposeData")]
+    public static class ZoneManager_ExposeData_Patch
+    {
+        public static void Postfix(ZoneManager __instance)
+        {
+            // Only run during load, after zones have been loaded
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Ensure all Shoo zones have correct Hidden state based on overlay setting
+                foreach (Zone zone in __instance.AllZones)
+                {
+                    if (zone is Zone_Shoo shooZone)
+                    {
+                        // ShooZoneOverlayHandler.showShooZones is false by default after loading
+                        // So make sure zones are hidden to match the overlay state
+                        shooZone.Hidden = !ShooZoneOverlayHandler.ShowShooZonesToggle;
+                    }
+                }
+            }
+        }
+    }
 }
