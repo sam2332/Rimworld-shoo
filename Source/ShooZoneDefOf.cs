@@ -3,13 +3,13 @@ using RimWorld;
 namespace ShooZone
 {
     /// <summary>
-    /// DefOf references for Shoo Zone mod
+    /// DefOf references for Shoo Zone mod (if needed for future expansion)
     /// </summary>
     [DefOf]
     public static class ShooZoneDefOf
     {
-        // Our designator def
-        public static DesignatorDef Zone_Shoo;
+        // For now, we don't need any specific DefOf references
+        // Zones work through designators in DesignationCategoryDef
         
         static ShooZoneDefOf()
         {

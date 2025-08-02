@@ -26,9 +26,10 @@ namespace ShooZone
     {
         public static void Postfix(WidgetRow row)
         {
+            if (row == null) return;
+            
             // Add our Shoo zone toggle after the existing controls
             bool showShooZones = ShooZoneOverlayHandler.ShowShooZonesToggle;
-            bool newValue = showShooZones;
             
             if (row.ButtonIcon(TexButton.ShowZones, "ShooZoneToggleTooltip".Translate()))
             {
