@@ -10,34 +10,35 @@
   <author>ProgrammerLily</author>
   
   <!-- Mod description -->
-  <description>Create customizable zones that allow colonists to shoo animals away with smart directional behavior and per-zone filtering.
+  <description>Tired of alpacas raiding your dinner table? Fed up with foxes napping in your hospital beds? This mod lets you create invisible "Shoo Zones" where colonists will professionally evict unwanted animal guests with the ancient art of enthusiastic arm-waving!
 
-HOW TO USE:
-1. Find "Shoo Zone" in the Zone menu (Architect → Zone)
-2. Draw zones where you want animals removed
-3. Toggle zone visibility: Bottom-right screen button "Show/Hide Shoo Zones"
-4. Configure each zone: Select zone → "Shoo Settings" button
+HOW THE MAGIC WORKS:
+Your colonists become part-time animal bouncers, politely but firmly directing critters toward the exit. Animals get the hint and flee in 30-tile sprints toward zone boundaries. If they're particularly stubborn (we're looking at you, thrumbos), colonists will escalate to "enhanced persuasion techniques" after 4 attempts - even launching them over fences if necessary!
 
-ZONE CONFIGURATION:
-• Animal Types: Choose wild, tamed, or bonded animals
-• Species Filter: Select specific animal types (removed in current version for simplicity)
-• Each zone can have different settings
+QUICK START GUIDE:
+1. Architect Menu → Zone → "Shoo Zone" (find the new zone tool)
+2. Paint invisible zones wherever animals aren't welcome
+3. Bottom-right toggle button reveals zones when you need to see them
+4. Click any zone → "Shoo Settings" to customize the eviction policy
 
-MOD SETTINGS (Options → Mod Settings → Shoo Zone):
-• Default zone behavior for new zones
-• Experience gain from shooing (Animals + Social skills)
-• Flee distance and attempt limits
-• Enable/disable aggressive animal reactions
+ZONE CUSTOMIZATION:
+Each zone is like hiring a specialized bouncer - configure whether to shoo wild party-crashers, your own tamed pets, or even bonded animal family members. Every zone can have its own personality!
 
-FEATURES:
-• Smart directional fleeing toward zone edges
-• Silent operation (no notification spam)
-• Configurable skill experience rewards
-• Forced ejection after multiple attempts
-• Compatible with fences and barriers
-• Clean toggleable overlay system
+MOD SETTINGS BUFFET:
+• Set default policies for new zones (because who has time to configure every zone?)
+• Adjust how far animals sprint when shooed (10-50 tiles of "NOPE!")
+• Control how persistent your colonists are (1-10 attempts before going nuclear)
+• Toggle skill experience rewards - your colonists learn valuable life skills!
+• Enable animal aggression reactions (some critters don't appreciate the eviction notice)
 
-Animals flee in 30-tile bursts toward the nearest zone exit. Colonists gain configurable experience in Animals and Social skills. Perfect for keeping livestock areas, gardens, and dining rooms animal-free!</description>
+QUALITY OF LIFE FEATURES:
+• Zones stay invisible during normal play (zero visual clutter!)
+• No notification spam - your colonists handle business quietly
+• Works perfectly with fences, walls, and other barriers
+• Compatible with modded animals (even if they're weird)
+• Smart prioritization targets dangerous animals first
+
+Perfect for keeping your fancy dining rooms, sterile hospitals, and pristine workshops blissfully animal-free! Because sometimes you need a muffalo-free zone to maintain your sanity. 🍽️✨</description>
   
   <!-- Supported game versions -->
   <supportedVersions>

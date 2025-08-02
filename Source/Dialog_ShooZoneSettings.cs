@@ -23,7 +23,7 @@ namespace ShooZone
             
             forcePause = true;
             doCloseX = true;
-            doCloseButton = true;
+            doCloseButton = false; // Disable automatic close button - we'll handle this ourselves
             closeOnClickedOutside = false;
             absorbInputAroundWindow = true;
         }
@@ -45,13 +45,24 @@ namespace ShooZone
             
             listing.Gap();
             listing.Gap();
-            listing.Gap(); // Extra spacing before button
+            listing.Gap(); // Extra spacing before buttons
             
-            // Apply button
-            if (listing.ButtonText("Accept".Translate()))
+            // Button area - Accept and Cancel side by side
+            Rect buttonRect = listing.GetRect(30f);
+            float buttonWidth = (buttonRect.width - 10f) / 2f; // Two buttons with 10px gap
+            
+            Rect acceptRect = new Rect(buttonRect.x, buttonRect.y, buttonWidth, buttonRect.height);
+            Rect cancelRect = new Rect(buttonRect.x + buttonWidth + 10f, buttonRect.y, buttonWidth, buttonRect.height);
+            
+            if (Widgets.ButtonText(acceptRect, "Accept".Translate()))
             {
                 zone.settings.CopyFrom(workingSettings);
                 Close();
+            }
+            
+            if (Widgets.ButtonText(cancelRect, "Cancel".Translate()))
+            {
+                Close(); // Close without saving changes
             }
             
             listing.End();
