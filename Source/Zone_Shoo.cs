@@ -134,6 +134,10 @@ namespace ShooZone
             if (animal == null || !animal.AnimalOrWildMan())
                 return false;
 
+            // Don't shoo animals that are marked for taming
+            if (animal.Map?.designationManager?.DesignationOn(animal, DesignationDefOf.Tame) != null)
+                return false;
+
             // Check tame/wild/bonded status
             if (animal.Faction != null && animal.Faction.IsPlayer)
             {

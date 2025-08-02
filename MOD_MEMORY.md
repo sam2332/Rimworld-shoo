@@ -1,6 +1,21 @@
 # Shoo Zone Mod - Implementation Update
 
-## Latest Changes: Zone Visibility Bug Fix (2025-08-02)
+## Latest Changes: Taming Designation Respect (2025-08-02)
+
+### Issue Fixed: Shooing Animals Marked for Taming
+**Problem:** Colonists would shoo animals that were already designated for taming, which was counterproductive since players wanted those animals tamed.
+
+**Root Cause:** The `ShouldShooAnimal` method in `Zone_Shoo.cs` didn't check for taming designations before allowing animals to be shooed.
+
+**Solution:** Added a taming designation check in `Zone_Shoo.ShouldShooAnimal()`:
+- Uses `animal.Map?.designationManager?.DesignationOn(animal, DesignationDefOf.Tame)` to check for taming markers
+- Returns `false` (don't shoo) if the animal has a taming designation
+- This check happens early in the method before other filter checks
+
+### Files Modified
+- **`Zone_Shoo.cs`** - Added taming designation check to `ShouldShooAnimal()` method
+
+## Previous Changes: Zone Visibility Bug Fix (2025-08-02)
 
 ### Issue Fixed: Yellow Zones on Save Load
 **Problem:** When loading a save game, Shoo zones would appear yellow even when the overlay toggle was off.

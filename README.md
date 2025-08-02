@@ -4,7 +4,10 @@
 ![Status](https://img.shields.io/badge/Status-Stable-green.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+
 A RimWorld mod that allows you to create customizable zones where colonists will automatically shoo away unwanted animals. Perfect for keeping livestock areas, gardens, and dining rooms animal-free!
+
+Steam Workshop Url: https://steamcommunity.com/sharedfiles/filedetails/?id=3540602823
 
 ## 🌟 Features
 
