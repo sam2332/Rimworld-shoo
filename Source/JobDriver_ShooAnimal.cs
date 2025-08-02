@@ -13,6 +13,7 @@ namespace ShooZone
     {
         private const TargetIndex AnimalIndex = TargetIndex.A;
         private const int ShooingDuration = 120; // 2 seconds at 60 ticks per second
+        private const int WatchingDuration = 300; // 5 seconds to watch the animal flee
         private const float ShooRange = 4f; // How close the colonist needs to be
         private const float FleeDistance = 30f; // How far the animal should flee
         
@@ -58,8 +59,12 @@ namespace ShooZone
                     {
                         pawn.rotationTracker.FaceTarget(Animal);
                         
-                        // Add some animation/gesture every 0.5 seconds
-                        if (pawn.jobs?.curDriver?.ticksLeftThisToil % 30 == 0)
+                        // Show "Shoo!" text at the beginning and then every 2 seconds
+                        int ticksLeft = pawn.jobs?.curDriver?.ticksLeftThisToil ?? 0;
+                        int totalTicks = ShooingDuration;
+                        int ticksElapsed = totalTicks - ticksLeft;
+                        
+                        if (ticksElapsed == 1 || ticksElapsed % 120 == 0)
                         {
                             if (pawn.DrawPos != null && pawn.Map != null)
                                 MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Shoo!", Color.white, 2f);
@@ -71,13 +76,51 @@ namespace ShooZone
                 defaultDuration = ShooingDuration
             };
             
-            // Finish the shooing when complete
+            // Make the animal start fleeing when shooing finishes
             shooToil.AddFinishAction(() =>
             {
-                FinishShooingAnimal();
+                StartAnimalFleeing();
             });
             
             yield return shooToil;
+            
+            // Watch and ensure the animal leaves the zone
+            Toil watchToil = new Toil
+            {
+                initAction = () =>
+                {
+                    // Face the fleeing animal
+                    if (Animal != null && pawn?.rotationTracker != null)
+                        pawn.rotationTracker.FaceTarget(Animal);
+                },
+                tickAction = () =>
+                {
+                    // Keep watching the animal silently
+                    if (Animal != null && pawn?.rotationTracker != null)
+                    {
+                        pawn.rotationTracker.FaceTarget(Animal);
+                    }
+                },
+                handlingFacing = true,
+                defaultCompleteMode = ToilCompleteMode.Delay,
+                defaultDuration = WatchingDuration
+            };
+            
+            // End early if animal leaves the zone
+            watchToil.AddFailCondition(() => 
+            {
+                if (Animal == null || !Animal.Spawned) return true;
+                Zone_Shoo shooZone = Animal.Position.GetZone(Animal.Map) as Zone_Shoo;
+                return shooZone == null; // Success if animal left the zone
+            });
+            
+            // Complete the job when watching is done
+            watchToil.AddFinishAction(() =>
+            {
+                CompleteShooingJob();
+            });
+            
+            yield return watchToil;
         }
         
         private bool ShouldContinueShooingAnimal()
@@ -96,7 +139,7 @@ namespace ShooZone
             return shooZone.ShouldShooAnimal(Animal);
         }
         
-        private void FinishShooingAnimal()
+        private void StartAnimalFleeing()
         {
             if (Animal == null || !Animal.Spawned) return;
             
@@ -146,6 +189,11 @@ namespace ShooZone
                     }
                 }
             }
+        }
+        
+        private void CompleteShooingJob()
+        {
+            if (Animal == null || pawn == null) return;
             
             // Add some experience for the colonist
             pawn.skills?.Learn(SkillDefOf.Animals, 25f);
@@ -168,6 +216,13 @@ namespace ShooZone
                 
                 Messages.Message(message, pawn, MessageTypeDefOf.TaskCompletion, false);
             }
+        }
+        
+        private void FinishShooingAnimal()
+        {
+            // This method is kept for backwards compatibility but now just calls the split methods
+            StartAnimalFleeing();
+            CompleteShooingJob();
         }
         
         private IntVec3 CalculateFleeDirection()
