@@ -2,6 +2,7 @@
 
 ![RimWorld](https://img.shields.io/badge/RimWorld-1.6-blue.svg)
 ![Status](https://img.shields.io/badge/Status-Stable-green.svg)
+![Languages](https://img.shields.io/badge/Languages-7-brightgreen.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 
