@@ -4,7 +4,7 @@
   <packageId>ShooZone.ProgrammerLily.com</packageId>
   
   <!-- Display name of your mod -->
-  <name>[PL] Shoo Zone - Customizable Animal Ejection Zones</name>
+  <name>Shoo Zone - Customizable Animal Ejection Zones</name>
   
   <!-- Author information -->
   <author>ProgrammerLily</author>
@@ -73,6 +73,6 @@ Language support: English, French, German, Russian, Japanese, Chinese Simplified
   </incompatibleWith> -->
   
   <!-- Mod version (optional but recommended) -->
-  <modVersion>1.0.2</modVersion>
+  <modVersion>1.0.3</modVersion>
   
 </ModMetaData>
